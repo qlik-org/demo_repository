@@ -1,0 +1,12 @@
+properties:
+  name: Transform
+  id: transform-mi8r
+  type: TRANSFORM
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.transform-mi8r.internalSchema}}'
+    taskSchema: '{{task.transform-mi8r.taskSchema}}'
+    databaseName: '{{task.transform-mi8r.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.transform-mi8r.warehouseName}}'
