@@ -1,0 +1,12 @@
+properties:
+  name: Onboardingg_Storage
+  id: onboardingg_storage-3c8k
+  type: STORAGE
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.onboardingg_storage-3c8k.internalSchema}}'
+    taskSchema: '{{task.onboardingg_storage-3c8k.taskSchema}}'
+    databaseName: '{{task.onboardingg_storage-3c8k.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.onboardingg_storage-3c8k.warehouseName}}'

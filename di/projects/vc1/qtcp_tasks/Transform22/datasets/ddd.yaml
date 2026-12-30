@@ -1,0 +1,59 @@
+properties:
+  id: ddd-cvlu
+  name: ddd
+  inputDatasets:
+    - datasetId: categories-3c8m
+      name: Categories
+      taskId: onboardingg_storage-3c8k
+  datasetAttributes:
+    materialized: ON
+  tableDef:
+    columns:
+      - datatype:
+          type: NUMERIC
+          precision: 38
+          originalType: NUMBER
+          originalTypeFull: NUMBER(38,0)
+        name: CategoryID
+        primaryKeyOrdinal: 1
+        id: categoryid
+      - datatype:
+          type: STRING
+          length: 15
+          originalType: VARCHAR
+          originalTypeFull: VARCHAR(15)
+        name: CategoryName
+        id: categoryname
+      - datatype:
+          type: STRING
+          length: 8388608
+          originalType: VARCHAR
+          originalTypeFull: VARCHAR(8388608)
+        name: Description
+        nullable: true
+        id: description
+      - datatype:
+          type: BYTES
+          length: 8388608
+          originalType: BINARY
+          originalTypeFull: BINARY(8388608)
+        name: Picture
+        nullable: true
+        id: picture
+  customDatasetSettings:
+    customSql:
+      expressionStatement: '{{#QLIK_FUNC_IF Q_RUN_INCREMENTAL}}
+
+        select * from ${Categories} --INC
+
+        {{/QLIK_FUNC_IF}}
+
+        {{#QLIK_FUNC_IF Q_RUN_INITIAL_LOAD}}
+
+        select * from ${Categories} --FULL
+
+        {{/QLIK_FUNC_IF}}'
+      alias:
+        - name: Categories
+          value: '{{ref(project.current.projectId)}}$_$onboardingg_storage-3c8k$_$categories-3c8m'
+    incremental: true

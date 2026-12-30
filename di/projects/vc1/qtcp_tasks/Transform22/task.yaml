@@ -1,0 +1,12 @@
+properties:
+  name: Transform22
+  id: transform22-cvls
+  type: TRANSFORM
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.transform22-cvls.internalSchema}}'
+    taskSchema: '{{task.transform22-cvls.taskSchema}}'
+    databaseName: '{{task.transform22-cvls.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.transform22-cvls.warehouseName}}'
